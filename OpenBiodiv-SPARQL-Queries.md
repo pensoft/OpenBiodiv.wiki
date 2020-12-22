@@ -35,13 +35,16 @@ PREFIX frbr: <http://purl.org/vocab/frbr/core#>
 PREFIX prism: <http://prismstandard.org/namespaces/basic/2.0/>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX fabio: <http://purl.org/spar/fabio/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
 CONSTRUCT {
     ?paper prism:publicationDate ?publication_date .
     ?paper dc:title ?articleTitle .
 }
 WHERE {
   BIND ( URI("http://example.com/7a247614-878b-4d01-ab97-bf5fc608dc86") as ?person )
-  ?paper dcterms:creator   ?person .
+  ?paper dcterms:creator   ?person ;
+         rdf:type fabio:ResearchPaper.
   ?article frbr:realizationOf  ?paper .
   ?article dc:title ?articleTitle .
   OPTIONAL { ?article prism:publicationDate ?publication_date . }
@@ -57,6 +60,7 @@ PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX fabio: <http://purl.org/spar/fabio/> 
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 
 CONSTRUCT {
     ?collaborator :collaborated_on_paper ?paper ;
@@ -66,7 +70,8 @@ WHERE {
   BIND ( URI("http://example.com/7a247614-878b-4d01-ab97-bf5fc608dc86") as ?person )  
     
   ?paper dcterms:creator   ?person ;
-         dcterms:creator   ?collaborator .
+         dcterms:creator   ?collaborator ;
+         rdf:type fabio:ResearchPaper.
   ?collaborator rdfs:label ?name .
   FILTER( ?person != ?collaborator )
   FILTER NOT EXISTS { ?person owl:sameAs ?collaborator .}
